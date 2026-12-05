@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # gen_logs.sh —— 生成 nginx combined 格式模拟访问日志
-# 用法: ./gen_logs.sh [行数，默认100000]
+# 用法: ./gen_logs.sh [行数，默认10000]
 set -euo pipefail
 
-COUNT=${1:-100000}
+COUNT=${1:-10000}
 OUT=data/logs/access.log
 
 # ===== 以下由 D 实现 =====
