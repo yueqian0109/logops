@@ -35,9 +35,9 @@ logops/
 ## 组内分工
 
 | 姓名 | 学号 | 角色 | 负责模块 |
-|---|---|---|---|
-| （A） |  | 脚本开发 A | init.sh、deploy.sh |
-| （B） |  | 脚本开发 B | analyze.sh |
-| （C） |  | 容器与镜像 | Dockerfile、compose.yml |
-| （D） |  | 数据与巡检 | gen_logs.sh、check.sh、crontab |
-| （E） |  | 测试与文档 | README、验收清单、报告、演示 |
+|岳倩    |202421130187|组长|统筹，跑通全局代码|
+| 麻静娴 |202421130135| 脚本开发 A | init.sh、deploy.sh |
+| 翟寒艳 |202421130307| 脚本开发 B | analyze.sh |
+| 高家旺 |202421130177| 容器与镜像 | Dockerfile、compose.yml |
+| 李紫萱 |202421130313| 数据与巡检 | gen_logs.sh、check.sh、crontab |
+| 俞琦铎 |202421130037| 测试与文档 | README、验收清单、报告、演示 |
