@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>logops - Unix 与 Linux 课程设计</title>
+  <style>
+    body { font-family: system-ui, "Microsoft YaHei", sans-serif; background: #f5f6fa;
+           display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 40px 48px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); max-width: 560px; }
+    h1 { margin: 0 0 8px; color: #2c3e50; }
+    .sub { color: #7f8c8d; margin: 0 0 24px; }
+    code { background: #eef1f4; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .ok { color: #27ae60; font-weight: 600; }
+    ul { line-height: 1.9; color: #34495e; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>logops 服务运行中 <span class="ok">✓</span></h1>
+    <p class="sub">《Unix 与 Linux 系统》课程设计 · 容器与镜像模块（M3/M4）</p>
+    <ul>
+      <li>镜像基于 <code>nginx:1.27-alpine</code>，以 <b>非 root</b> 用户 <code>logops</code> 运行</li>
+      <li>已配置 <code>HEALTHCHECK</code>（探测 <code>127.0.0.1:8080</code>）</li>
+      <li>端口：<code>8080</code>（对齐 <code>.env.example</code> 的 <code>WEB_PORT</code>）</li>
+      <li>日志目录：<code>data/logs</code>（供 analyze.sh 分析）</li>
+    </ul>
+    <p class="sub">负责模块：Dockerfile（M3）+ compose.yml（M4）</p>
+  </div>
+</body>
+</html>
