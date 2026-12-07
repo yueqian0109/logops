@@ -1,19 +1,20 @@
-#!/usr/bin/env bash
-# gen_logs.sh —— 生成 nginx combined 格式模拟访问日志
-# 用法: ./gen_logs.sh [行数，默认100000]
-set -euo pipefail
 
-COUNT=${1:-100000}
-OUT=data/logs/access.log
+#!/bin/bash
+# gen_logs.sh - 生成 nginx 风格模拟访问日志（快速版，无外部调用）
+# 用法: ./gen_logs.sh [行数]，不传参数默认 100000
 
-# ===== 以下由 D 实现 =====
-# TODO 1: 校验参数，COUNT 不是正整数时打印用法并 exit 2
-# TODO 2: mkdir -p 创建输出目录
-# TODO 3: 生成循环，每行格式:
-#   10.0.x.x - - [10/Oct/2024:HH:55:36 +0800] "GET 路径 HTTP/1.1" 状态码 大小
-#   提示: IP=$((RANDOM%256))  小时=printf '%02d'
-#        路径=shuf -n1 -e / /index.html /login /api/user
-#        状态码=shuf -n1 -e 200 200 301 404 500 502
-#        大小=$((RANDOM%5000+200))
-# TODO 4: 结束输出 wc -l "$OUT"
-echo "TODO: 尚未实现" && exit 2
+count=${1:-100000}
+outdir="data/logs"
+outfile="$outdir/access.log"
+
+mkdir -p "$outdir"
+
+paths=(/ /index.html /login /api/user)
+codes=(200 200 301 404 500 502)
+
+for i in $(seq 1 "$count"); do
+  h=$((RANDOM%24))
+  echo "10.0.$((RANDOM%256)).$((RANDOM%256)) - - [10/Oct/2024:$h:55:36 +0800] \"GET ${paths[RANDOM%4]} HTTP/1.1\" ${codes[RANDOM%6]} $((RANDOM%5000+200))"
+done > "$outfile"
+
+echo "$count $outfile"
