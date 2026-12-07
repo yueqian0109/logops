@@ -1,0 +1,14 @@
+# 构建上下文排除项：避免把本地日志/产物/文档打进镜像
+data/logs/
+out/
+report/
+docs/
+.git/
+.gitignore
+*.md
+.env
+.env.*
+!.env.example
+Dockerfile
+compose.yml
+docker-compose.yml
