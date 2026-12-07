@@ -84,7 +84,7 @@ TMP_5XX="$(mktemp)"
 TMP_HOUR="$(mktemp)"
 trap 'rm -f "$TMP_LOG" "$TMP_TOP" "$TMP_CODE" "$TMP_5XX" "$TMP_HOUR"' EXIT
 
-read_log | awk 'NF>=9' > "$TMP_LOG" || true
+read_log | awk 'NF>=9' > "$TMP_LOG" || { log "错误: 读取日志失败，文件可能损坏: $LOG_FILE"; exit 1; }
 
 total=$(wc -l < "$TMP_LOG" | tr -d ' ')
 uniq_ip=$(awk '{print $1}' "$TMP_LOG" | sort -u | wc -l | tr -d ' ')
