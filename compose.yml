@@ -15,7 +15,7 @@ services:
     container_name: logops-web
     ports:
       # 宿主端口对齐 .env.example 的 WEB_PORT=8080
-      - "8080:8080"
+      - "${WEB_PORT:-8080}:8080"
     volumes:
       # 挂载日志目录：容器内 nginx 日志 / 待分析日志落到宿主机 data/logs
       - ./data/logs:/app/data/logs
