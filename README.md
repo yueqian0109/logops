@@ -16,6 +16,29 @@ cd logops
 
 > 注：后续将增加 `./analyze.sh`（日志统计）、`./deploy.sh`（一键部署）。
 
+## 测试数据准备
+
+本项目所需的测试样例日志可通过脚本一键生成。为了保证在不同机器上生成的数据可复现，请执行以下命令生成 10 万行标准日志：
+
+```bash
+./scripts/gen_logs.sh 100000
+gzip -k data/logs/access.log  # 生成 data/logs/access.log.gz，保留原文件
+```
+
+## 系统巡检
+
+本项目提供 `check.sh` 脚本用于监控系统磁盘和内存状态。
+
+```bash
+# 赋予执行权限
+chmod +x check.sh
+
+# 运行巡检（默认读取根目录 .env 文件中的阈值）
+./check.sh
+
+# 查看帮助
+./check.sh --help
+
 ## 目录结构
 
 ```text
