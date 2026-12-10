@@ -1,3 +1,7 @@
 out/
 .env
 *.log
+
+# 离线镜像包
+*.tar
+*.tar.sha256

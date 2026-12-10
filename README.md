@@ -42,3 +42,54 @@ logops/
 | 高家旺 | 202421130177 | 容器与镜像 | Dockerfile、compose.yml |
 | 李紫萱 | 202421130313 | 数据与巡检 | gen_logs.sh、check.sh、crontab |
 | 俞琦铎 | 202421130037 | 测试与文档 | README、验收清单、报告、演示 |
+
+## 附录：离线镜像部署
+
+### 1. 导出镜像
+
+在已构建并运行项目的机器上执行：
+
+    docker save -o logops-web-0.1.tar logops-web:0.1
+    sha256sum logops-web-0.1.tar | tee logops-web-0.1.tar.sha256
+    ls -lh logops-web-0.1.tar
+
+将 logops-web-0.1.tar 和对应的 .sha256 文件复制到目标机器。镜像包不提交 Git。
+
+### 2. 目标机器导入并启动
+
+目标机器需提前安装 Docker 与 Docker Compose，并准备好项目文件。先进入项目目录并完成初始化：
+
+    bash ./init.sh
+    docker load -i logops-web-0.1.tar
+    docker compose config --quiet
+    docker compose up -d --no-build
+    docker compose ps
+    curl -fsS http://localhost:8080/
+
+必须使用 --no-build，避免 Compose 重新构建并联网拉取基础镜像。预期容器状态为 healthy，页面返回 HTML。
+
+### 3. 无外部网络运行验证
+
+    docker run -d --name logops-offline-test --network none logops-web:0.1
+    docker inspect logops-offline-test --format '{{.State.Health.Status}}'
+    docker exec logops-offline-test wget -q -O - http://127.0.0.1:8080/ | head
+    docker rm -f logops-offline-test
+
+预期健康状态为 healthy，并能输出页面 HTML。
+
+### 4. 验证范围
+
+本次已完成同机镜像导出、导入及 --network none 运行验证，证明镜像可恢复且服务运行不依赖外部网络。尚未在第二台真实断网机器上完成全流程验证，因此不将其表述为“目标机器完整离线部署通过”。
+
+### 3. 无外部网络运行验证
+
+    docker run -d --name logops-offline-test --network none logops-web:0.1
+    docker inspect logops-offline-test --format '{{.State.Health.Status}}'
+    docker exec logops-offline-test wget -q -O - http://127.0.0.1:8080/ | head
+    docker rm -f logops-offline-test
+
+预期健康状态为 healthy，并能输出页面 HTML。
+
+### 4. 验证范围
+
+本次已完成同机镜像导出、导入及 --network none 运行验证，证明镜像可恢复且服务运行不依赖外部网络。尚未在第二台真实断网机器上完成全流程验证，因此不将其表述为“目标机器完整离线部署通过”。
