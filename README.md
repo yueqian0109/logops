@@ -38,6 +38,7 @@ chmod +x check.sh
 
 # 查看帮助
 ./check.sh --help
+```
 
 ## 目录结构
 
