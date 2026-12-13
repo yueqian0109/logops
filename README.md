@@ -27,7 +27,6 @@ cd logops
 logops/
 ├── init.sh          # 初始化：目录、.env、权限
 ├── analyze.sh       # 日志统计分析
-├── gen_logs.sh      # 测试日志生成
 ├── check.sh         # 巡检告警
 ├── deploy.sh        # 一键部署
 ├── Dockerfile       # 镜像构建
@@ -36,19 +35,21 @@ logops/
 ├── data/logs/       # 日志文件（init.sh 生成）
 ├── out/             # 分析报告输出（init.sh 生成）
 ├── docs/            # 开发规范、踩坑记录、验收清单
-├── scripts/         # 辅助脚本
+├── scripts/
+│   └── gen_logs.sh      # 测试日志生成（M4）
 ├── static/          # 静态页面
 └── 验证截图/         # 验收项截图
 ```
+
 ## 组内分工
 
 | 姓名 | 学号 | 角色 | 模块编号 | 负责模块 |
 |---|---|---|---|---|
 | 岳倩 | 202421130187 | 组长 | 统筹 | 全局代码跑通、接口约定把关、PR 审核与合并 |
-| 麻静娴 | 202421130135 | 脚本开发 A | M1 | init.sh（环境初始化）、deploy.sh（一键部署） |
-| 翟寒艳 | 202421130307 | 脚本开发 B | M3 | analyze.sh（日志统计分析） |
-| 高家旺 | 202421130177 | 容器与镜像 | M4 | Dockerfile、compose.yml（镜像构建与服务编排） |
-| 李紫萱 | 202421130313 | 数据与巡检 | M2 | gen_logs.sh（日志生成）、check.sh（巡检告警）、crontab |
-| 俞琦锋 | 202421130037 | 测试与文档 | M5 | README、验收清单、设计报告、演示 |
+| 麻静娴 | 202421130135 | 脚本开发 A | M1、M5 | init.sh（M1，环境初始化）、deploy.sh（M5，一键部署） |
+| 翟寒艳 | 202421130307 | 脚本开发 B | M2 | analyze.sh（M2，日志统计分析） |
+| 高家旺 | 202421130177 | 容器与镜像 | M3、M4 | Dockerfile、compose.yml（M3，镜像构建与服务编排）；gen_logs.sh（M4，测试日志生成，位于 scripts/） |
+| 李紫萱 | 202421130313 | 数据与巡检 | M5 | check.sh（M5，巡检告警）、日志数据集固化与 .gz 测试件、crontab 预研 |
+| 俞琦铎 | 202421130037 | 测试与文档 | 全部模块 | 测试记录、验收清单、设计报告、演示 |
 
-模块编号说明：M1 环境初始化；M2 日志生成与巡检；M3 指标分析；M4 容器化部署；M5 测试与文档。
+模块编号说明（课程文档 4.2 口径）：M1=init.sh；M2=analyze.sh；M3=Dockerfile、compose.yml；M4=gen_logs.sh（scripts/ 下）；M5=check.sh+deploy.sh。
