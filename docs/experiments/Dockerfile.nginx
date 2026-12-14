@@ -1,14 +1,14 @@
 # =============================================================
 # 容器与镜像（M3）—— Dockerfile
 # 角色：容器 C（高家旺）
-# 方案：nginx + alpine（极小体积）
+# 对比方案：nginx:latest（仅用于兼容性对比实验）
 # 要求（对照 docs/acceptance.md 验收项 #7/#8/#9）：
 #   #7  镜像 < 300MB
 #   #8  非 root 运行（docker exec whoami 非 root）
 #   #9  内置 HEALTHCHECK（compose ps 显示 healthy）
 # =============================================================
 
-# 基础镜像：官方 nginx alpine（体积约 20MB 级，远低于 300MB 上限）
+# 基础镜像：nginx:latest，当前为 Debian 系，不提供 Alpine 的 addgroup/adduser
 FROM nginx:latest
 
 # 维护信息

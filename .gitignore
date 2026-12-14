@@ -1,6 +1,8 @@
 out/
 .env
 *.log
+*.gz
+data/logs/
 
 # 离线镜像包
 *.tar
