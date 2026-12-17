@@ -90,9 +90,9 @@ logops/
 
 在已构建并运行项目的机器上执行：
 
-    docker save -o logops-web-0.1.tar logops-web:0.1
-    sha256sum logops-web-0.1.tar | tee logops-web-0.1.tar.sha256
-    ls -lh logops-web-0.1.tar
+    docker save -o logops-web-1.0.tar logops-web:1.0
+    sha256sum logops-web-1.0.tar | tee logops-web-1.0.tar.sha256
+    ls -lh logops-web-1.0.tar
 
 将镜像包和校验文件复制到目标机器。镜像包不提交 Git。
 
@@ -101,7 +101,7 @@ logops/
 目标机器需提前安装 Docker 与 Docker Compose，并准备好项目文件：
 
     bash ./init.sh
-    docker load -i logops-web-0.1.tar
+    docker load -i logops-web-1.0.tar
     docker compose config --quiet
     docker compose up -d --no-build
     docker compose ps
@@ -111,7 +111,7 @@ logops/
 
 ### 3. 无外部网络运行验证
 
-    docker run -d --name logops-offline-test --network none logops-web:0.1
+    docker run -d --name logops-offline-test --network none logops-web:1.0
     docker inspect logops-offline-test --format '{{.State.Health.Status}}'
     docker exec logops-offline-test wget -q -O - http://127.0.0.1:8080/ | head
     docker rm -f logops-offline-test
