@@ -3,3 +3,5 @@ out/
 *.log
 *.gz
 data/logs/
+alert.log
+cron.log

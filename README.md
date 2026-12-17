@@ -49,6 +49,30 @@ chmod +x check.sh
 ./check.sh --help
 ```
 
+### 定时巡检（crontab）
+
+仓库提供 `conf/crontab` 模板，巡检命令均使用绝对路径，并将输出重定向到 `cron.log`。
+
+安装并启动 cron 服务：
+
+```bash
+sudo apt update && sudo apt install -y cron
+sudo service cron start
+```
+
+加载模板并查看：
+
+```bash
+crontab conf/crontab
+crontab -l
+```
+
+验证触发记录：
+
+```bash
+tail -n 20 cron.log
+```
+
 ## 目录结构
 
 ```text
