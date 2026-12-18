@@ -3,5 +3,11 @@ out/
 *.log
 *.gz
 data/logs/
+
 alert.log
 cron.log
+
+# 离线镜像包
+*.tar
+*.tar.sha256
+
