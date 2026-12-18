@@ -1,0 +1,4 @@
+# logops 定时巡检 crontab 模板
+# 部署时请将 /home/jiuan/logops 替换为实际仓库绝对路径
+# 每分钟执行一次巡检，标准输出与错误输出追加到 cron.log
+* * * * * /home/jiuan/logops/check.sh >> /home/jiuan/logops/cron.log 2>&1
