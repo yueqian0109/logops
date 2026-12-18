@@ -1,7 +1,8 @@
 # =============================================================
 # 容器与镜像（M4）—— compose.yml
 # 角色：容器 C（高家旺）
-# 要求（对照 docs/acceptance.md 验收项 #9/#10）：
+# 要求（对照 docs/acceptance.md 验收项 #8/#9/#10）：
+#   #8  非 root 运行（Dockerfile USER logops，UID/GID 10001）
 #   #9  HEALTHCHECK 正常（compose ps 显示 healthy）
 #   #10 compose 一键起（up -d 后服务正常）
 # =============================================================
@@ -11,17 +12,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: logops-web:0.1
+    image: logops-web:1.0
     container_name: logops-web
     ports:
-      # 宿主端口对齐 .env.example 的 WEB_PORT=8080
-      - "8080:8080"
+      # 宿主端口从 .env 的 WEB_PORT 读取，默认 8080
+      # 容器内 nginx 以非 root 监听 8080（无法绑定 80）
+      - "${WEB_PORT:-8080}:8080"
     volumes:
-      # 挂载日志目录：容器内 nginx 日志 / 待分析日志落到宿主机 data/logs
+      # 日志目录：待分析日志落到宿主机 data/logs
       - ./data/logs:/app/data/logs
-      # 挂载配置目录：后续几周 nginx conf / crontab 模板
+      # 配置目录：nginx conf / crontab 模板，只读
       - ./conf:/etc/nginx/conf.d:ro
-      # 挂载输出目录：分析产物（summary.csv / report）供 M5 与展示使用
+      # 输出目录：分析产物 summary.csv / report.md
       - ./out:/app/out
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
@@ -29,9 +31,9 @@ services:
       timeout: 3s
       retries: 3
       start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: unless-stopped
-
-  # 数据库（选做，第一周先注释占位，后续按需启用）
-  # db:
-  #   image: postgres:16-alpine
-  #   ...

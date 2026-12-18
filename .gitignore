@@ -3,3 +3,7 @@ out/
 *.log
 *.gz
 data/logs/
+
+# 离线镜像包
+*.tar
+*.tar.sha256

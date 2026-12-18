@@ -83,3 +83,41 @@ logops/
 | 俞琦铎 | 202421130037 | 测试与文档 | 全部模块 | 测试记录、验收清单、设计报告、演示 |
 
 模块编号说明（课程文档 4.2 口径）：M1=init.sh；M2=analyze.sh；M3=Dockerfile；M4=compose.yml；M5=check.sh+deploy.sh。gen_logs.sh 为辅助脚本（位于 scripts/），不占模块编号。
+
+## 附录：离线镜像部署
+
+### 1. 导出镜像
+
+在已构建并运行项目的机器上执行：
+
+    docker save -o logops-web-1.0.tar logops-web:1.0
+    sha256sum logops-web-1.0.tar | tee logops-web-1.0.tar.sha256
+    ls -lh logops-web-1.0.tar
+
+将镜像包和校验文件复制到目标机器。镜像包不提交 Git。
+
+### 2. 目标机器导入并启动
+
+目标机器需提前安装 Docker 与 Docker Compose，并准备好项目文件：
+
+    bash ./init.sh
+    docker load -i logops-web-1.0.tar
+    docker compose config --quiet
+    docker compose up -d --no-build
+    docker compose ps
+    curl -fsS http://localhost:8080/
+
+必须使用 --no-build，避免 Compose 重新构建并联网拉取基础镜像。
+
+### 3. 无外部网络运行验证
+
+    docker run -d --name logops-offline-test --network none logops-web:1.0
+    docker inspect logops-offline-test --format '{{.State.Health.Status}}'
+    docker exec logops-offline-test wget -q -O - http://127.0.0.1:8080/ | head
+    docker rm -f logops-offline-test
+
+预期健康状态为 healthy，并能输出页面 HTML。
+
+### 4. 验证范围
+
+本次已完成同机镜像导出、导入及 --network none 运行验证。尚未在第二台真实断网机器上完成全流程验证，因此不表述为“目标机器完整离线部署通过”。
