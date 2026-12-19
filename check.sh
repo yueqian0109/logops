@@ -7,17 +7,18 @@ cd "$(dirname "$0")"
 # 统一日志函数
 log() { printf '[%s] %s\n' "$(date +'%H:%M:%S')" "$1"; }
 
-# 告警函数：同时打印并追加写入 alert.log
+# 告警函数：同时打印并追加写入 logs/alert.log
 alert() {
     local msg="$1"
     log "$msg"
-    printf '[%s] %s\n' "$(date +'%Y-%m-%d %H:%M:%S')" "$msg" >> alert.log
+    mkdir -p logs
+    printf '[%s] %s\n' "$(date +'%Y-%m-%d %H:%M:%S')" "$msg" >> logs/alert.log
 }
 
 # --help 支持
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
     echo "用法: ./check.sh"
-    echo "检查系统磁盘、内存与 web 容器运行状态，超限或异常时写入 alert.log 并以退出码 1 结束。"
+    echo "检查系统磁盘、内存与 web 容器运行状态，超限或异常时写入 logs/alert.log 并以退出码 1 结束。"
     echo "依赖：需在同级目录下存在 .env 文件"
     exit 0
 fi
