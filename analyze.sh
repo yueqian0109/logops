@@ -27,6 +27,7 @@ USAGE
 LOG_FILE=""
 TOP_N="10"
 OUT_DIR="out"
+DETAIL_LIMIT="10"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -98,7 +99,7 @@ awk '$9 ~ /^5/ {sub(/^\[/,"",$4); print $1 "\t" $7 "\t" $9 "\t" $4}' "$TMP_LOG" 
 count_5xx=$(wc -l < "$TMP_5XX" | tr -d ' ')
 
 awk '{split($4,t,":"); if (t[2] != "") c[t[2]]++} END {for (k in c) print k, c[k]}' "$TMP_LOG" \
-  | sort > "$TMP_HOUR" || true
+  | sort -k1,1n > "$TMP_HOUR" || true
 
 count_4xx=$(awk '$9 ~ /^4/' "$TMP_LOG" | wc -l | tr -d ' ')
 
@@ -137,11 +138,15 @@ pct_4xx=$(pct "$count_4xx" "$total")
   echo
   echo "## 5. 5xx 明细"
   echo
-  echo "5xx 共 **$count_5xx** 条，占比 **$pct_5xx**。"
+  if [ "$count_5xx" -gt "$DETAIL_LIMIT" ]; then
+    echo "5xx 共 **$count_5xx** 条，占比 **$pct_5xx**；按上限仅展示前 **$DETAIL_LIMIT** 条。"
+  else
+    echo "5xx 共 **$count_5xx** 条，占比 **$pct_5xx**。"
+  fi
   echo
   echo "| IP | URL | 状态码 | 时间 |"
   echo "| :--- | :--- | :--- | :--- |"
-  awk -F'\t' '{printf "| %s | %s | %s | %s |\n", $1, $2, $3, $4}' "$TMP_5XX"
+  awk -F'\t' -v lim="$DETAIL_LIMIT" 'NR<=lim {printf "| %s | %s | %s | %s |\n", $1, $2, $3, $4}' "$TMP_5XX"
   echo
   echo "## 6. 按小时请求趋势"
   echo
@@ -175,8 +180,8 @@ log "TOP $TOP_N 路径:"
 awk '{printf "        %6d  %s\n", $1, $2}' "$TMP_TOP"
 log "状态码分布:"
 awk '{printf "        %6d  %s\n", $1, $2}' "$TMP_CODE"
-log "5xx: $count_5xx 条，占比 $pct_5xx（明细见 report.md，前 10 条）"
-awk -F'\t' 'NR<=10 {printf "        %s  %s  %s  %s\n", $1, $2, $3, $4}' "$TMP_5XX"
+log "5xx: $count_5xx 条，占比 $pct_5xx（明细见 report.md，前 $DETAIL_LIMIT 条）"
+awk -F'\t' -v lim="$DETAIL_LIMIT" 'NR<=lim {printf "        %s  %s  %s  %s\n", $1, $2, $3, $4}' "$TMP_5XX"
 log "按小时趋势:"
 awk '{printf "        %s 时  %d\n", $1, $2}' "$TMP_HOUR"
 log "报告已写入: $OUT_DIR/report.md"
