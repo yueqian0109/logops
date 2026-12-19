@@ -86,11 +86,10 @@ logops/
 ├── conf/            # nginx 配置、crontab 模板（init.sh 生成）
 ├── data/logs/       # 日志文件（init.sh 生成）
 ├── out/             # 分析报告输出（init.sh 生成）
-├── docs/            # 开发规范、踩坑记录、验收清单
+├── docs/            # 验收清单、实验草稿
 ├── scripts/
 │   └── gen_logs.sh      # 测试日志生成（辅助脚本）
-├── static/          # 静态页面
-└── 验证截图/         # 验收项截图
+└── static/          # 静态页面
 ```
 
 
