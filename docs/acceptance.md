@@ -10,10 +10,10 @@
 | 4 | init.sh 幂等 | 连跑两次不报错 | A | ✅ 通过 | PR #2 |
 | 5 | analyze.sh 六类指标 | report.md 含 6 类统计 | B | 🟡 部分 | PR #6 |
 | 6 | 10 万行日志可复现 | gen_logs.sh 参数化生成 | D | 进行中 | Issue #3 |
-| 7 | 镜像 < 300MB | `docker images` 查看 | C | 未开始 | |
-| 8 | 非 root 运行 | `exec whoami` 非 root | C | 未开始 | |
-| 9 | HEALTHCHECK 正常 | `compose ps` 显示 healthy | C | 未开始 | |
-| 10 | compose 一键起 | `up -d` 后服务正常 | C | 未开始 | |
+| 7 | 镜像 < 300MB | `docker images` 查看 | C | ✅ 通过 | logops-web:1.0 内容 21MB / 磁盘 73.7MB；docs/镜像体积对比.md |
+| 8 | 非 root 运行 | `exec whoami` 非 root | C | ✅ 通过 | whoami=logops，id -u=10001 |
+| 9 | HEALTHCHECK 正常 | `compose ps` 显示 healthy | C | ✅ 通过 | wget 探测 127.0.0.1:8080，compose ps 显示 healthy |
+| 10 | compose 一键起 | `up -d` 后服务正常 | C | ✅ 通过 | up -d --no-build 后 healthy，curl 8080 返回页面；验证截图/验收项10-*.png |
 | 11 | 巡检告警 | 停容器后 check.sh 报警 | D | 未开始 | |
 | 12 | 一键部署 < 10 分钟 | deploy.sh 全流程计时 | A | 未开始 | |
 | 13 | ShellCheck 告警清零 | 所有脚本通过 | E | 未测试 | |
