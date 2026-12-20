@@ -65,7 +65,7 @@ check_container_status() {
         return
     fi
 
-    if docker ps --format '{{.Names}}' | grep -Eq '(^|-)web(-|$)'; then
+    if grep -Eq '(^|-)web(-|$)' <<< "$(docker ps --format '{{.Names}}' 2>/dev/null)"; then
         log "web 容器运行正常"
     else
         alert "【告警】web 容器未运行（非 running）"
